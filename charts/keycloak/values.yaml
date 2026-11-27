@@ -49,6 +49,12 @@ keycloak:
   # configuration for Quarkus
   quarkusConfig:
     configMapName:
+  # logging
+  logLevel: info
+  events:
+    loggingEnabled: true
+    successLogLevel: info
+    errorLogLevel: error
   # external hostname  
   hostname: iam.example.net  
   hostnameAdmin: webadm.iam.example.net
