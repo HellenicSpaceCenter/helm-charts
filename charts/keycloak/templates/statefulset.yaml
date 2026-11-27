@@ -185,6 +185,15 @@ spec:
           value: >-
             -Djgroups.dns.query={{ $serviceFQName }}
             -Djgroups.bind_addr=NON_LOOPBACK
+        - name: KC_LOG_LEVEL
+          value: {{ .logLevel }}
+        {{- if .events.loggingEnabled }}
+        - name: KC_SPI_EVENTS_LISTENER_JBOSS_LOGGING_SUCCESS_LEVEL
+          value: {{ .events.successLogLevel }}
+        - name: KC_SPI_EVENTS_LISTENER_JBOSS_LOGGING_ERROR_LEVEL
+          value: {{ .events.errorLogLevel }}
+        {{- end }}{{/* if .events.loggingEnabled */}}
+        # add extra env
         {{- range $e := .extraEnv }}
         - name: {{ $e.name }}
           value: {{ $e.value | quote }}
